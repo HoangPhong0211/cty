@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    /* Font System - Be Vietnam Pro cho cảm giác kỹ thuật & hiện đại */
+    --font-sans: 'Be Vietnam Pro', sans-serif;
+    --font-display: 'Be Vietnam Pro', sans-serif;
+    
+    /* Branding Colors - Gia Lộc Khang Style */
+    --color-navy: #003366;      /* Xanh Navy chủ đạo: Tin cậy, chuyên nghiệp */
+    --color-navy-dark: #00264d; /* Dùng cho Header/Footer */
+    --color-orange: #E27121;    /* Cam thương hiệu: Năng động, nổi bật */
+    --color-orange-light: #ff8c3a;
+    
+    /* UI Colors */
+    --color-bg-light: #F8FAFC;  /* Nền xám nhạt chuẩn UI hiện đại */
+    --color-ink: #1e293b;       /* Chữ Slate đậm: Dễ đọc hơn màu đen thuần */
+    --color-border: rgba(0, 0, 0, 0.06);
+}
+
+@layer base {
+    body {
+        @apply bg-white text-[color:var(--color-ink)] antialiased;
+        font-family: var(--font-sans);
+    }
+
+    /* Tối ưu hóa tiêu đề theo chuẩn thiết kế kỹ thuật */
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-bold tracking-tight uppercase;
+        font-family: var(--font-display);
+    }
+
+    /* Custom Focus Ring cho khả năng truy cập (Accessibility) */
+    :focus-visible {
+        outline: 2px solid var(--color-orange);
+        outline-offset: 3px;
+    }
+}
+
+@layer utilities {
+    /* --- Màu sắc & Nền --- */
+    .bg-navy { background-color: var(--color-navy); }
+    .text-navy { color: var(--color-navy); }
+    .bg-orange { background-color: var(--color-orange); }
+    .text-orange { color: var(--color-orange); }
+    .bg-light { background-color: var(--color-bg-light); }
+
+    /* --- Hiệu ứng UI Pro Max --- */
+    
+    /* Hiệu ứng vát chéo đặc trưng của ngành xây dựng/kỹ thuật */
+    .slant-bottom {
+        clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+    }
+
+    .slant-top {
+        clip-path: polygon(0 10%, 100% 0, 100% 100%, 0% 100%);
+    }
+
+    /* Họa tiết lưới chấm (Dot Grid) cho Banner */
+    .bg-dot-grid {
+        background-image: radial-gradient(rgba(226, 113, 33, 0.2) 1px, transparent 1px);
+        background-size: 20px 20px;
+    }
+
+    /* Hiệu ứng nhấc nổi (Hover Lift) cho Card dịch vụ */
+    .hover-lift {
+        @apply transition-all duration-300 ease-out;
+    }
+    .hover-lift:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 51, 102, 0.1);
+        border-color: var(--color-orange);
+    }
+
+    /* Hiệu ứng zoom ảnh mượt mà */
+    .img-zoom {
+        @apply transition-transform duration-700 ease-in-out;
+    }
+    .group:hover .img-zoom {
+        @apply scale-110;
+    }
+
+    /* --- Animation --- */
+    .float-in {
+        animation: floatIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        opacity: 0;
+    }
+
+    /* --- Helpers --- */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+@keyframes floatIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
